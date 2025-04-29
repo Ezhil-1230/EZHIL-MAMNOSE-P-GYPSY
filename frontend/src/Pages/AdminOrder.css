@@ -1,0 +1,164 @@
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f4f4f4;
+    font-family: 'Arial', sans-serif;
+}
+
+.admin-container {
+    flex-grow: 1;
+    padding: 30px;
+    background: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    margin: 20px;
+    text-align: center; /* Center content */
+}
+
+.admin-title-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    min-width: 300px;
+  }
+  
+  .admin-title {
+    display: inline-block;
+    background: linear-gradient(90deg, #7A8DF7, #0047FF);
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+  }
+  
+  .admin-title:hover {
+    transform: translateY(-2px);
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+  }
+  
+/* Table Styling */
+.order-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.order-table th,
+.order-table td {
+    padding: 12px 15px;
+    text-align: left;
+}
+
+.order-table th {
+    background: #6d7c8b;
+    color: white;
+    text-transform: uppercase;
+}
+
+.order-table tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+.order-table tr:hover {
+    background: #ecf0f1;
+}
+
+/* Status Dropdown */
+.status-dropdown {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    background: white;
+    cursor: pointer;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+/* Icon Buttons */
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    transition: transform 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+/* Icons */
+.edit-icon { color: #f39c12; }
+.trash-icon { color: #e74c3c; }
+
+/* Status Dropdown Styling with Light Colors */
+.status-dropdown {
+    padding: 8px;
+    border-radius: 20px; /* Oval Shape */
+    border: none;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+}
+
+/* Light Colors for Status */
+.status-pending {
+    background-color: #fff7e6; /* Light Orange */
+    color: #d48806;
+}
+
+.status-processing {
+    background-color: #e6f7ff; /* Light Blue */
+    color: #1890ff;
+}
+
+.status-shipped {
+    background-color: #f6ffed; /* Light Green */
+    color: #52c41a;
+}
+
+.status-delivered {
+    background-color: #e6fffa; /* Light Cyan */
+    color: #13c2c2;
+}
+
+.status-cancelled {
+    background-color: #fff1f0; /* Light Red */
+    color: #cf1322;
+}
+/* Order Items Section */
+.item-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  .item-image {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  
+  .item-info {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .item-info p {
+    margin: 5px 0;
+  }
+  

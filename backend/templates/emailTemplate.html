@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Reset default styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', 'Helvetica Neue', Helvetica, sans-serif;
+            background-color: #f7f7f7;
+            line-height: 1.6;
+            color: #333333;
+        }
+
+        .email-wrapper {
+            width: 100%;
+            background-color: #f7f7f7;
+            padding: 40px 10px;
+        }
+
+        .email-container {
+            max-width: 640px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .email-header {
+            background: linear-gradient(135deg, #9f2d55 0%, #f58db2 100%);
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .email-header h1 {
+            font-size: 28px;
+            color: #ffffff;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .email-header p {
+            font-size: 16px;
+            color: #fce7ee;
+            opacity: 0.9;
+        }
+
+        .email-body {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .email-body p {
+            font-size: 16px;
+            color: #4b5563;
+            margin-bottom: 24px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #9f2d55;
+            color: #ffffff;
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #7c2142;
+            transform: translateY(-2px);
+        }
+
+        .email-footer {
+            padding: 20px 40px;
+            background-color: #f9fafb;
+            text-align: center;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .email-footer p {
+            font-size: 12px;
+            color: #6b7280;
+            margin: 4px 0;
+        }
+
+        .email-footer a {
+            color: #9f2d55;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .email-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Decorative Element */
+        .header-decoration {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: #ffffff;
+            border-radius: 2px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .email-container {
+                margin: 0 10px;
+                border-radius: 8px;
+            }
+            .email-header {
+                padding: 30px 15px;
+            }
+            .email-body {
+                padding: 30px 20px;
+            }
+            .email-header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-wrapper">
+        <div class="email-container">
+            <div class="email-header">
+                <h1>Welcome to RP Jewellery!</h1>
+                <p>Your customer account has been successfully activated</p>
+                <div class="header-decoration"></div>
+            </div>
+
+            <div class="email-body">
+                <p>We're delighted to welcome you to our exclusive community! Enjoy seamless shopping, faster checkouts, and personalized offers tailored just for you.</p>
+                <p>Explore our stunning collection and elevate your style today.</p>
+                <a href="https://google.com" class="cta-button">Shop Now</a>
+            </div>
+
+            <div class="email-footer">
+                <p>Questions? <a href="mailto:support@rpjewellery.com">Contact our support team</a></p>
+                <p>© 2025 RP Jewellery. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

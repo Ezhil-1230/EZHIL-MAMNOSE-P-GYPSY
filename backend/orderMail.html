@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmation</title>
+  <style>
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      background-color: #f5f7fa;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    .email-container {
+      max-width: 650px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+    .header {
+      background: linear-gradient(135deg, #4a90e2, #357abd);
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 600;
+    }
+    .header p {
+      margin: 10px 0 0;
+      font-size: 16px;
+      opacity: 0.9;
+    }
+    .order-summary {
+      padding: 25px;
+    }
+    .order-summary h2 {
+      color: #2c3e50;
+      font-size: 20px;
+      margin: 0 0 15px;
+      font-weight: 600;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 10px;
+    }
+    .order-summary p {
+      margin: 8px 0;
+      color: #555;
+      font-size: 15px;
+    }
+    .product-item {
+      display: flex;
+      align-items: center;
+      background-color: #fafafa;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      transition: transform 0.2s;
+    }
+    .product-item:hover {
+      transform: translateY(-2px);
+    }
+    .product-item img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-right: 15px;
+    }
+    .product-details {
+      flex-grow: 1;
+    }
+    .product-details p {
+      margin: 0;
+      font-size: 14px;
+    }
+    .highlight {
+      color: #e74c3c;
+      font-weight: 600;
+    }
+    .footer {
+      background-color: #f8f9fa;
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      color: #7f8c8d;
+      border-top: 1px solid #eee;
+    }
+    .footer a {
+      color: #4a90e2;
+      text-decoration: none;
+    }
+    @media (max-width: 600px) {
+      .email-container {
+        width: 100%;
+        margin: 0;
+      }
+      .header {
+        padding: 20px;
+      }
+      .order-summary {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="email-container">
+    <div class="header">
+      <h1>Order Confirmation</h1>
+      <p>Thank you for your purchase, {{name}}!</p>
+    </div>
+    <div class="order-summary">
+      <h2>Order Summary</h2>
+      {{order_details}}
+      <p><strong>Total Price:</strong> <span class="highlight">₹{{total_price}}</span></p>
+      <p><strong>Shipping Address:</strong></p>
+      <p>{{shipping_address}}</p>
+      <p><strong>Payment Method:</strong> {{payment_method}}</p>
+    </div>
+    <div class="footer">
+      <p>Thank you for shopping with us! Need help? <a href="mailto:support@yourcompany.com">Contact Support</a></p>
+      <p>© 2025 Your Company. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>

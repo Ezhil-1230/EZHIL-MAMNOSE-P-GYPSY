@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmation</title>
+  <style>
+    /* Reset default styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', 'Helvetica Neue', Helvetica, sans-serif;
+      background-color: #f7f7f7;
+      line-height: 1.6;
+      color: #333333;
+    }
+
+    .email-wrapper {
+      width: 100%;
+      background-color: #f7f7f7;
+      padding: 40px 10px;
+    }
+
+    .email-container {
+      max-width: 640px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .email-header {
+      background: linear-gradient(135deg, #9f2d55 0%, #f58db2 100%);
+      padding: 40px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .email-header h1 {
+      font-size: 28px;
+      color: #ffffff;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .email-header p {
+      font-size: 16px;
+      color: #fce7ee;
+      opacity: 0.9;
+    }
+
+    .order-summary {
+      padding: 40px;
+      text-align: left;
+    }
+
+    .order-summary p {
+      font-size: 16px;
+      color: #4b5563;
+      margin: 8px 0;
+    }
+
+    .order-summary strong {
+      color: #9f2d55;
+      font-weight: 600;
+    }
+
+    .order-details {
+      margin: 20px 0;
+      padding: 15px;
+      background-color: #f9fafb;
+      border-radius: 8px;
+    }
+
+    .order-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .order-item img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 5px;
+      margin-right: 10px;
+    }
+
+    .email-footer {
+      padding: 20px 40px;
+      background-color: #f9fafb;
+      text-align: center;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .email-footer p {
+      font-size: 12px;
+      color: #6b7280;
+      margin: 4px 0;
+    }
+
+    .email-footer a {
+      color: #9f2d55;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .email-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Decorative Element */
+    .header-decoration {
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background-color: #ffffff;
+      border-radius: 2px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 600px) {
+      .email-container {
+        margin: 0 10px;
+        border-radius: 8px;
+      }
+      .email-header {
+        padding: 30px 15px;
+      }
+      .order-summary {
+        padding: 30px 20px;
+      }
+      .email-header h1 {
+        font-size: 24px;
+      }
+      .order-item img {
+        width: 40px;
+        height: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="email-wrapper">
+    <div class="email-container">
+      <div class="email-header">
+        <h1>Order Confirmation</h1>
+        <p>Thank you for your purchase, {{name}}!</p>
+        <div class="header-decoration"></div>
+      </div>
+
+      <div class="order-summary">
+        <p><strong>Order Summary</strong></p>
+        <div class="order-details">
+          {{order_details}} <!-- Dynamic order items with images -->
+        </div>
+        <p><strong>Total Price:</strong> ₹{{total_price}}</p>
+        <p><strong>Shipping Address:</strong></p>
+        <p>{{shipping_address}}</p>
+        <p><strong>Payment Method:</strong> {{payment_method}}</p>
+      </div>
+
+      <div class="email-footer">
+        <p>Thank you for shopping with RP Jewellery!</p>
+        <p>Need assistance? <a href="mailto:support@rpjewellery.com">Contact our support team</a></p>
+        <p>© 2025 RP Jewellery. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

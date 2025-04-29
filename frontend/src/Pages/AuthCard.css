@@ -1,0 +1,306 @@
+/* General Styling */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; /* Full height for centering */
+  background-color: #f3f4f6;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Auth Card */
+.auth-card {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  align-items: stretch; /* Ensures equal height of both panels */
+  background-color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Left Panel */
+.auth-left {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  color: white;
+  transition: all 0.5s ease-in-out;
+  min-height: 100%;
+  position: relative;
+  text-align: center;
+}
+
+.auth-left img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain; /* Prevents distortion */
+}
+
+/* Background Gradient for Left Panel */
+.auth-left.signin {
+  background: linear-gradient(to right, #f87171, #ec4899);
+}
+
+.auth-left.signup {
+  background: linear-gradient(to right, #ec4899, #f87171);
+}
+
+/* Left Panel Text */
+.auth-left h2 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.auth-left p {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Toggle Button */
+.auth-left button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border: 2px solid white;
+  border-radius: 50px;
+  color: white;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.auth-left button:hover {
+  background: white;
+  color: #e11d48;
+}
+
+/* Right Panel */
+.auth-right {
+  width: 50%;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+  position: relative;
+}
+
+/* Form Header */
+.auth-right h2 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* Social Icons */
+.auth-social {
+  display: flex;
+  justify-content: center; /* Align icons */
+  gap: 15px; /* Add spacing */
+  margin-bottom: 20px;
+}
+
+.auth-social button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background-color: #e5e7eb;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.auth-social button:hover {
+  background-color: #d1d5db;
+}
+
+/* Input Fields */
+.auth-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+/* Submit Button */
+.auth-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background-color: #e11d48;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.auth-btn:hover {
+  background-color: #be123c;
+}
+
+/* Forgot Password */
+.forgot-password {
+  color: #007bff;
+  cursor: pointer;
+  text-align: center;
+  font-size: 14px;
+  margin-top: 5px;
+  text-decoration: underline;
+  opacity: 1;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.forgot-password:hover {
+  color: #0056b3;
+}
+
+/* Dashboard Links */
+.Super-Admin-Dashboard,
+.Admin-Dashboard,
+.Vendor-Dashboard {
+  color: #007bff;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 5px;
+  text-decoration: underline;
+  opacity: 1;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.Super-Admin-Dashboard:hover,
+.Admin-Dashboard:hover,
+.Vendor-Dashboard:hover {
+  color: #0056b3;
+}
+
+.Super-Admin-Dashboard {
+  text-align: left;
+}
+
+.Admin-Dashboard {
+  text-align: center;
+}
+
+.Vendor-Dashboard {
+  text-align: right;
+}
+
+/* Password Strength and Validation Tips */
+.password-strength-tips {
+  background-color: #f3f4f6;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  margin-top: 15px;
+}
+
+.password-strength-tips p {
+  font-size: 14px;
+  color: #4b5563;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.password-strength-tips ul {
+  list-style-type: none;
+  padding-left: 0;
+  color: #6b7280;
+}
+
+.password-strength-tips li {
+  font-size: 14px;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+}
+
+/* Password Strength Box */
+.password-strength-container {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.password-strength-box {
+  width: 100%;
+  height: 8px;
+  border-radius: 5px;
+  background-color: #e5e7eb;
+  transition: width 0.3s ease-in-out;
+  margin-right: 10px;
+}
+
+.password-strength-box.weak {
+  width: 30%;
+  background-color: #f87171;
+}
+
+.password-strength-box.medium {
+  width: 60%;
+  background-color: #fbbf24;
+}
+
+.password-strength-box.strong {
+  width: 100%;
+  background-color: #34d399;
+}
+
+.password-strength-text {
+  font-size: 14px;
+  font-weight: bold;
+  color: #6b7280;
+  text-transform: capitalize;
+}
+
+.password-strength-text.weak {
+  color: #f87171;
+}
+
+.password-strength-text.medium {
+  color: #fbbf24;
+}
+
+.password-strength-text.strong {
+  color: #34d399;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .auth-card {
+    flex-direction: column;
+    max-width: 90%;
+  }
+
+  .auth-left,
+  .auth-right {
+    width: 100%;
+    padding: 30px;
+    text-align: center;
+  }
+
+  .auth-left img {
+    max-width: 50%;
+    max-height: 50%;
+    margin-bottom: 20px;
+  }
+
+  .auth-social {
+    justify-content: center; /* Ensure icons align in mobile */
+  }
+}

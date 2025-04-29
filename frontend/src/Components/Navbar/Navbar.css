@@ -1,0 +1,355 @@
+/* General Navbar Styles */
+.navbar {
+  display: flex;
+  justify-content: space-between; /* Space logo & nav links */
+  align-items: center; /* Vertical alignment */
+  padding: 10px 20px; /* Better padding for spacing */
+  background: linear-gradient(135deg, #6C5B7B, #355C7D, #C06C84);
+  font-family: "Poppins", sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding-top: 50px;
+}
+
+/* Logo Section */
+.nav-logo {
+  display: flex;
+  align-items: center; /* Align logo with menu */
+  margin-left: -300px; /* Space between logo and menu */
+}
+
+.nav-logo img {
+  width: 120px; /* Adjust size */
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.nav-logo:hover img {
+  transform: scale(1.05);
+}
+
+/* Navigation Menu */
+.nav-menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 80px; /* Increased spacing between menu items */
+  align-items: center; /* Ensure vertical alignment */
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.3s ease, transform 0.3s ease;
+  position: relative;
+  
+}
+
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #ffffff;
+  transition: width 0.3s ease;
+}
+
+.nav-menu a:hover::after {
+  width: 100%;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+  color: #f8b195;
+}
+
+/* Icons Section */
+.nav-icons {
+  display: flex;
+  align-items: center; /* Align icons vertically */
+  gap: 25px; /* Spacing between icons */
+}
+
+.nav-icon img,
+.nav-cart img,
+.nav-user img {
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  filter: brightness(0) invert(1);
+}
+
+.nav-icon img:hover,
+.nav-cart img:hover,
+.nav-user img:hover {
+  transform: scale(1.1);
+}
+
+/* Cart Badge */
+.nav-cart {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nav-cart-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #ff6b6b;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 50%;
+  padding: 3px 6px;
+  min-width: 18px;
+  text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 15px 20px;
+  }
+
+  .nav-logo img {
+    width: 100px;
+  }
+
+  .nav-menu {
+    gap: 25px; /* Less spacing on medium screens */
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start; /* Align left for mobile */
+  }
+
+  .nav-logo {
+    margin-bottom: 15px; /* Space under logo */
+  }
+
+  .nav-menu {
+    display: none;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+ 
+  }
+
+  .nav-menu.active {
+    display: flex; /* Show menu on toggle */
+  }
+
+  .nav-icons {
+    justify-content: flex-end;
+    width: 100%;
+  }
+}
+
+/* User Dropdown */
+.user-dropdown {
+  position: absolute;
+  top: 50px; /* Adjust dropdown position */
+  right: 0;
+  background: white;
+  color: black;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  width: 220px;
+  overflow: hidden;
+  animation: fadeIn 0.3s ease;
+  z-index: 200;
+}
+
+* Dropdown Links */
+.dropdown-item {
+  display: block;
+  padding: 12px;
+  text-decoration: none;
+  color: #333;
+  transition: background 0.3s;
+}
+
+.dropdown-item:hover {
+  background: #f5f5f5;
+}
+
+
+
+
+
+/* Navigation Menu */
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  padding: 0;
+}
+
+.nav-menu li a {
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.nav-menu li a:hover {
+  color: #ffcccb;
+}
+
+/* Icons Section */
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Wishlist & Cart Icons */
+.nav-icon img,
+.nav-cart img {
+  height: 24px;
+  cursor: pointer;
+}
+
+/* Cart Count Badge */
+.nav-cart-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: red;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+
+/* User Container */
+.nav-user-container {
+  position: relative;
+  cursor: pointer;
+}
+
+/* User Icon and Arrow */
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-user img {
+  height: 32px; /* Ensure the icon size is appropriate */
+  border-radius: 50%;
+}
+
+.nav-arrow {
+  font-size: 12px;
+  transition: transform 0.3s;
+}
+
+.nav-arrow.open {
+  transform: rotate(180deg);
+}
+
+/* User Dropdown */
+.user-dropdown {
+  position: absolute;
+  top: 50px; /* Adjust dropdown position */
+  right: 0;
+  background: white;
+  color: black;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  width: 220px;
+  overflow: hidden;
+  animation: fadeIn 0.3s ease;
+  z-index: 200;
+}
+
+/* User Info Section */
+.user-info {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.user-info img {
+  height: 40px; /* Adjust size */
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.user-info span {
+  font-weight: bold;
+}
+
+/* Dropdown Links */
+.dropdown-item {
+  display: block;
+  padding: 12px;
+  text-decoration: none;
+  color: #333;
+  transition: background 0.3s;
+}
+
+.dropdown-item:hover {
+  background: #f5f5f5;
+}
+
+/* Logout Button */
+.logout-button {
+  width: 100%;
+  padding: 10px;
+  background: #e74c3c;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.logout-button:hover {
+  background: #c0392b;
+}
+
+/* Fade-in Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .nav-menu {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .user-dropdown {
+    right: auto;
+    left: 0;
+  }
+}

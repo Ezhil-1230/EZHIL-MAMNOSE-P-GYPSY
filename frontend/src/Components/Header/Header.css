@@ -1,0 +1,152 @@
+/* General Header Styles */
+.header {
+  display: flex;
+  justify-content: flex-start; /* Align content to the left */
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+  position: relative;
+}
+
+/* Search Container */
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-right: -250px;
+}
+
+/* Search Box - Icon and Input */
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 5px 10px;
+  width: 250px;
+  margin-left: -550px;
+}
+
+/* Ensure search bar aligns to the left */
+.search-container {
+  margin-right: 0; /* Remove any automatic centering */
+}
+
+.header-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+}
+
+/* Search Input Field */
+.search-input {
+  flex-grow: 1;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  padding: 8px;
+
+}
+
+/* Position search results */
+.search-results {
+  position: absolute;
+  top: 40px; /* Position below the search bar */
+  left: 0; /* Align to the left */
+  width: 300px;
+  background-color: white;
+  border: 1px solid #ccc;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+  z-index: 1000;
+  padding: 15px 10px;
+  margin-left: -550px;
+}
+
+/* Result List */
+.results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Result Item */
+.result-item {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  transition: background 0.3s ease;
+}
+
+.result-item:hover {
+  background-color: #f1f1f1;
+}
+
+/* Product Image */
+.product-image {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-right: 10px;
+}
+
+/* Product Info */
+.result-info {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.product-name {
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+}
+
+.product-price {
+  font-size: 12px;
+  color: #007bff;
+  margin-top: 4px;
+}
+
+/* Error Message */
+.error-message {
+  color: red;
+  text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .search-box {
+    width: 200px;
+  }
+
+  .search-results {
+    width: 260px;
+  }
+
+  .result-item {
+    padding: 6px;
+  }
+
+  .product-image {
+    width: 50px;
+    height: 50px;
+  }
+
+  .product-name {
+    font-size: 13px;
+  }
+
+  .product-price {
+    font-size: 11px;
+  }
+}

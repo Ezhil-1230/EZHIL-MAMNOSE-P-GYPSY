@@ -1,0 +1,224 @@
+/* Hero Container */
+.hero-container {
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #f9fafb, #ffffff);
+  animation: fadeInPage 1s ease-in-out;
+}
+
+/* Hero Section */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 80px 100px;
+  gap: 50px;
+  box-sizing: border-box;
+  max-width: 1200px;
+  width: 100%;
+}
+
+/* Left Section */
+.hero-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 30px;
+  animation: slideInLeft 1s ease-in-out;
+}
+
+/* Hero Text */
+.hero-text h1 {
+  font-size: 70px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0;
+  background: linear-gradient(90deg, #2c3e50, #4a6fa1);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero-text h1 span {
+  background: linear-gradient(90deg, #e9b6c1, #f3d9d6);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* CTA Button */
+.hero-btn-container {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Explore Button */
+.explore-btn {
+  padding: 14px 32px;
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, #4a90e2, #6bb4ff);
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.explore-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 30px rgba(74, 144, 226, 0.6);
+}
+
+/* Stats Section */
+.stats-section {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 60px;
+  flex-wrap: wrap;
+}
+
+/* Stat Box */
+.stat-box {
+  position: relative; /* For ripple effect */
+  background: linear-gradient(135deg, #ffffff, #f3f4f6);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  text-align: center;
+  width: 250px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer; /* Hand cursor on hover */
+  overflow: hidden; /* Contain ripple */
+}
+
+/* Hover Effect – Glow & Scale */
+.stat-box:hover {
+  transform: translateY(-10px) scale(1.08); /* Smooth scale */
+  box-shadow: 0 15px 40px rgba(0, 119, 255, 0.4); /* Soft blue glow */
+}
+
+/* Stat Number */
+.stat-number {
+  font-size: 3rem;
+  font-weight: bold;
+  animation: bounceIn 1s ease-in-out forwards;
+}
+
+/* Click Ripple Animation */
+.stat-box::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300%;
+  height: 300%;
+  background: rgba(0, 119, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+/* Trigger Ripple on Click */
+.stat-box:active::after {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 0;
+}
+
+/* Bounce-In Animation */
+@keyframes bounceIn {
+  0% {
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Pop-Up Container (Hidden by Default) */
+.popup-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  z-index: 999;
+}
+
+/* Active Pop-Up */
+.popup-container.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Pop-Up Content */
+.popup-content {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  animation: popIn 0.5s ease;
+  max-width: 500px;
+  text-align: center;
+}
+
+/* Pop-Up Title */
+.popup-title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* Close Button */
+.close-btn {
+  background: #4a90e2;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.close-btn:hover {
+  background: #357abd;
+}
+
+/* Pop-Up Animation */
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .stats-section {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .popup-content {
+    width: 90%;
+  }
+}
