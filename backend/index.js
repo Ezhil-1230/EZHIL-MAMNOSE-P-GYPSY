@@ -14,8 +14,15 @@ const Product = require('./models/ProductS');
 const Category = require('./models/Category');
 const Order = require('./models/Order');
 const Users = require('./models/Users');
-app.use(express.json());
-app.use(cors());
+app.use(express.json({ limit: '50mb' }));
+app.use(express.urlencoded({ limit: '50mb', extended: true }));
+//app.use(cors());
+app.use(cors({
+  origin: 'http://localhost:3000',
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: true
+}));
 // ROUTES
 const adminOrderRoutes = require('./routes/admin/ordersa'); 
 app.use('/admin/orders', adminOrderRoutes);
@@ -40,6 +47,9 @@ app.use('/api/review', review);
 
 const customDesignsRoutes = require('./routes/Customize');
 app.use('/api/custom-designs', customDesignsRoutes); 
+
+const customDesignOrderRoutes = require('./routes/customDesignOrderRoutes');
+app.use('/api/custom-design-orders', customDesignOrderRoutes);
 
 const orderRoutes = require('./routes/admin/sales');
 app.use('/api/sales', orderRoutes);
@@ -86,12 +96,10 @@ if (!fs.existsSync(dir)) {
 }
 
 // MongoDB connection
-mongoose.connect(process.env.MONGODB_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-}).then(() => console.log("MongoDB connected"))
-.catch(err => console.error("MongoDB connection error:", err));
 
+mongoose.connect(process.env.MONGODB_URI)
+  .then(() => console.log('Connected to MongoDB'))
+  .catch(err => console.error('MongoDB connection error:', err));
   //Product fetching
   app.get('/bracelets', async (req, res) => {
     try {
@@ -318,6 +326,9 @@ app.get('/allproducts', async (req, res) => {
         });
 
         
+        
+
+
         
 //  New Products (Limit to 4)
 app.get('/newcollections', async (req, res) => {
@@ -678,9 +689,14 @@ app.post('/search', async (req, res) => {
 });
 
   app.get('/api/filter', async (req, res) => {
-    const { subcategory, material, price } = req.query;
+    // const { subcategory, material, price } = req.query;
+    const { category, subcategory, material, price } = req.query;
 console.log(req.query);
     const filter = {};
+
+    if (category) {
+    filter.category = category; // ADD THIS LINE
+}
 
     if (subcategory) {
         filter.subcategory = subcategory;
@@ -699,6 +715,9 @@ console.log(req.query);
                 break;
             case 'under-299':
                 filter.new_price = { $lt: 299 };
+                break;
+            case 'under-399':
+                filter.new_price = { $lt: 399 };
                 break;
             case 'over-399':
                 filter.new_price = { $gt: 399 };
@@ -1011,6 +1030,16 @@ app.delete('/admin/user/:id', async (req, res) => {
       const productDetails = [];
   
       for (const item of items) {
+        if (item.productid >= 9000000) {
+    productDetails.push({
+      productid: item.productid,
+      productName: item.productName,
+      images: item.images?.[0] || 'custom_design',
+      price: item.price,
+      quantity: item.quantity,
+    });
+    continue; // skip to next item
+  }
         const product = await Product.findOne({ productid: item.productid });
   
         if (!product) {

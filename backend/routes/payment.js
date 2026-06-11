@@ -262,6 +262,12 @@ console.log(req.body);
   try {
     // Loop through cart items and fetch product details
     for (const item of items) {
+      if (item.productid >= 9000000) {
+    item.productName = item.productName || 'Custom Design';
+    item.price = item.price || item.new_price;
+    continue; // skip stock check for custom items
+  }
+
       const product = await Product.findOne({ productid: item.productid });
 
       if (!product) {

@@ -13,4 +13,4 @@ const customDesignOrderSchema = new mongoose.Schema({
   status: { type: String, default: 'Pending' },
 });
 
-module.exports = mongoose.model('CustomDesignOrder', customDesignOrderSchema);
+module.exports = mongoose.model('OldCustomDesignOrder', customDesignOrderSchema);

@@ -11,6 +11,7 @@ const AdminOrder = () => {
   const [statusFilter, setStatusFilter] = useState('');
   const [editOrder, setEditOrder] = useState(null);
   const [viewOrder, setViewOrder] = useState(null);
+  const [customDesignImages, setCustomDesignImages] = useState({});
 
   useEffect(() => {
     const fetchOrders = async () => {
@@ -48,6 +49,28 @@ const AdminOrder = () => {
 
     fetchOrders();
   }, [statusFilter]);
+
+  useEffect(() => {
+  const fetchCustomImages = async () => {
+    const token = localStorage.getItem('auth_token');
+    try {
+      const res = await fetch('http://localhost:4000/api/custom-design-orders/admin/all', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await res.json();
+      if (res.ok && data.designs) {
+        const imageMap = {};
+        data.designs.forEach(d => {
+          imageMap[d.designName] = d.canvasImage;
+        });
+        setCustomDesignImages(imageMap);
+      }
+    } catch (err) {
+      console.error('Error fetching custom images:', err);
+    }
+  };
+  fetchCustomImages();
+}, []);
 
   const handleStatusChange = async (orderId, newStatus) => {
     const token = localStorage.getItem('auth_token');
@@ -246,11 +269,18 @@ const AdminOrder = () => {
         viewOrder.items.map((item) => (
           <div key={item._id} className="item-card">
             {/* Check if images exist */}
-            {item.images && item.images.length > 0 ? (
-              <img src={item.images[0]} alt={item.productName} className="item-image" />
-            ) : (
-              <div className="item-image-placeholder">No Image</div>
-            )}
+            <img
+  src={(() => {
+    if (item.productid >= 9000000) {
+      return customDesignImages[item.productName] || "https://placehold.co/80x80?text=🎨";
+    }
+    const img = Array.isArray(item.images) ? item.images[0] : item.images;
+    return img || "https://placehold.co/80x80?text=No+Image";
+  })()}
+  alt={item.productName}
+  className="item-image"
+  onError={(e) => { e.target.onerror = null; e.target.src = "https://placehold.co/80x80?text=🎨"; }}
+/>
             <div className="item-info">
               <p><strong>{item.productName || 'Unknown Product'}</strong></p> {/* Display product name */}
               <p><strong>Product ID:</strong> {item.productid}</p> {/* Display product ID */}

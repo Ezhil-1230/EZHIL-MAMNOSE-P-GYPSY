@@ -100,8 +100,9 @@ const Footer = () => {
 
       {/* Admin Login */}
       <div className="footer-admin">
-        <Link to="/login">Admin Login</Link>
-      </div>
+<Link to="/login?admin=true">
+  Admin Login
+</Link>      </div>
 
       {/* Footer Bottom */}
       <div className="footer-bottom">

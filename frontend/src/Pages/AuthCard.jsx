@@ -218,7 +218,7 @@ const AuthCard = () => {
 
 {/* Password Strength and Validation Tips */}
 {/* Password Strength and Validation Tips */}
-{passwordFocus && (
+{/* {passwordFocus && (
   <div className="password-strength-tips">
     <p>Password should be:</p>
     <ul>
@@ -230,10 +230,37 @@ const AuthCard = () => {
     </ul>
 
     {/* Display Strength Box and Text */}
-    <div className="password-strength-container">
+    {/* <div className="password-strength-container">
       <div className={`password-strength-box ${passwordStrength.toLowerCase()}`}>
       </div>
       <span className={`password-strength-text ${passwordStrength.toLowerCase()}`}>
+        {passwordStrength}
+      </span>
+    </div>
+  </div>
+)} */} 
+{/* Password Strength and Validation Tips */}
+{isSignUp && passwordFocus && (
+  <div className="password-strength-tips">
+    <p>Password should be:</p>
+
+    <ul>
+      <li>At least 8 characters long</li>
+      <li>Contain at least one uppercase letter</li>
+      <li>Contain at least one lowercase letter</li>
+      <li>Contain at least one number</li>
+      <li>Contain at least one special character (@$!%*?&)</li>
+    </ul>
+
+    {/* Display Strength Box and Text */}
+    <div className="password-strength-container">
+      <div
+        className={`password-strength-box ${passwordStrength.toLowerCase()}`}
+      ></div>
+
+      <span
+        className={`password-strength-text ${passwordStrength.toLowerCase()}`}
+      >
         {passwordStrength}
       </span>
     </div>

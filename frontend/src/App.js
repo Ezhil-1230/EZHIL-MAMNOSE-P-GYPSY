@@ -56,13 +56,15 @@ import Earrings from './Pages/Earrings';
 import ReturnForm from './Pages/ReturnForm';
 import MyReturns from './Pages/MyReturns';
 import AdminReturns from './Pages/AdminReturns';
+import ListCustomDesign from './Components/ListCustomDesign/ListCustomDesign';
+import AdminCustomDesignOrders from './Pages/AdminCustomDesignOrders';
 
 // Helper component to manage layout
 const Layout = ({ children }) => {
   const location = useLocation();
   
   // Hide Navbar, Header, and Chatbot on /login and /admin pages
-  const hideLayout = location.pathname === '/login' || location.pathname === '/admin'|| location.pathname === '/dashboard'|| location.pathname === '/addproduct'|| location.pathname === '/listproduct'|| location.pathname === '/adminuser'|| location.pathname === '/adminorder'|| location.pathname === '/reviewlist'|| location.pathname === '/adminpanel'|| location.pathname === '/adminoutofstock'|| location.pathname === '/adminpayment'|| location.pathname === '/adminreturns'|| location.pathname === '/addcustomdesign';
+  const hideLayout = location.pathname === '/login' || location.pathname === '/admin'|| location.pathname === '/dashboard'|| location.pathname === '/addproduct'|| location.pathname === '/listproduct'|| location.pathname === '/adminuser'|| location.pathname === '/adminorder'|| location.pathname === '/reviewlist'|| location.pathname === '/adminpanel'|| location.pathname === '/adminoutofstock'|| location.pathname === '/adminpayment' || location.pathname === '/admincustomdesigns'|| location.pathname === '/adminreturns'|| location.pathname === '/addcustomdesign'|| location.pathname === '/listcustomdesign';
 
   return (
     <>
@@ -90,6 +92,7 @@ const App = () => {
           <Route path="/admin" element={<Admin />} />
           <Route path="/addproduct" element={<AddProduct />} />
           <Route path="/listproduct" element={<ListProduct />} />
+          <Route path="/listcustomdesign" element={<ListCustomDesign />} />
           <Route path="/sidebar" element={<Sidebar />} />
           <Route path="/anklets" element={<Anklets />} />
           <Route path="/earrings" element={<Earrings />} />
@@ -114,8 +117,9 @@ const App = () => {
           <Route path="/neckpiecebanner" element={<NeckPieceBanner />} />
           <Route path="/reviewlist" element={<ReviewList />} />
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/customdesignpage" element={<CustomDesignPage />} />
+          <Route path="/Customdesignpage" element={<CustomDesignPage />} />
           <Route path="/AddCustomDesign" element={<AddCustomDesign/>}/>
+          <Route path="/admincustomdesigns" element={<AdminCustomDesignOrders />} />
       <Route path="/adminoutofstock" element={<AdminOutOfStock/>}/>
       <Route path="/order/:orderId" element={<OrderConfirmation />} />
       <Route path="/order-confirmation/:orderId" component={OrderConfirmation} />

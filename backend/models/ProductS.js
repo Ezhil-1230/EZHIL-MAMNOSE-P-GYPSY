@@ -75,7 +75,7 @@ const ProductS = new mongoose.Schema({
   },
   length: {
     type: String,
-    enum: ['16', '18', '20'],  // Length options  Chocker 16", Princess 18", Matine 20"
+    enum: ['0','16', '18', '20'],  // Length options  Chocker 16", Princess 18", Matine 20"
   },
   images: [{
     type: String,  // URL or file path for product images

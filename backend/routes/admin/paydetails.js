@@ -37,9 +37,9 @@ router.get('/:paymentId', auth, isAdmin, async (req, res) => {
     }
 
     // Allow only the owner OR admin to view the payment
-    if (payment.userId._id.toString() !== userId.toString() && !req.user.isAdmin) {
-      return res.status(403).json({ message: 'You are not authorized to view this payment.' });
-    }
+    // if (payment.userId._id.toString() !== userId.toString() && !req.user.isAdmin) {
+    //   return res.status(403).json({ message: 'You are not authorized to view this payment.' });
+    // }
 
     res.status(200).json({ payment });
   } catch (err) {

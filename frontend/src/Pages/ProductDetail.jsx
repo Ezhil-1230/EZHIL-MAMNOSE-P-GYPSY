@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import "./ProductDetail.css";
 import { CartContext } from "../Context/CartContext";
 import ReviewSummary from '../Components/ReviewSummary/ReviewSummary';
+import CheckoutModal from './CheckoutModal';
 
 const ProductDetail = () => {
   const { id } = useParams();
@@ -13,6 +14,7 @@ const ProductDetail = () => {
   const { cart, addToCart } = useContext(CartContext);
   const [mainImage, setMainImage] = useState("");
   const [quantity, setQuantity] = useState(1);
+  const [showCheckout, setShowCheckout] = useState(false);
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -86,9 +88,12 @@ const ProductDetail = () => {
             {isInCart(product) ? "In Cart" : product.stock === 0 ? "Out of Stock" : "Add to Cart"}
           </button>
 
-          <button className="buy-now" onClick={() => window.location.href = `/checkout?productId=${productId}&quantity=${quantity}&totalPrice=${calculateTotalPrice()}`}>
+          {/* <button className="buy-now" onClick={() => window.location.href = `/checkout?productId=${productId}&quantity=${quantity}&totalPrice=${calculateTotalPrice()}`}>
             Buy Now
-          </button>
+          </button> */}
+          <button className="buy-now" onClick={() => setShowCheckout(true)}>
+  Buy Now
+</button>
         </div>
 
         <div className="specifications">
@@ -111,6 +116,20 @@ const ProductDetail = () => {
 
         <ReviewSummary productId={productId} />
       </div>
+      {showCheckout && (
+  <CheckoutModal
+    cart={[{ ...product, quantity }]}
+    subtotal={product.new_price * quantity}
+    total={parseFloat(calculateTotalPrice()) + 99 + 19}
+    handleCheckoutSuccess={() => setShowCheckout(false)}
+    onClose={() => {
+      if (!isInCart(product)) {
+        addToCart(product);
+      }
+      setShowCheckout(false)
+    }}
+  />
+)}
     </div>
   );
 };

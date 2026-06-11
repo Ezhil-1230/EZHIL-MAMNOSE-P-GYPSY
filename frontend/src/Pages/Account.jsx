@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { WishlistContext } from "../Context/WishlistContext";
 import "./Account.css";
 import "./MyReturns.css";
+import MyCustomDesigns from './MyCustomDesigns'; 
 
 function Account() {
   const [userData, setUserData] = useState(null);
@@ -33,6 +34,7 @@ function Account() {
   const [returnsError, setReturnsError] = useState(null);
   const navigate = useNavigate();
   const { wishlist } = useContext(WishlistContext);
+  const [customDesignImages, setCustomDesignImages] = useState({});
 
   useEffect(() => {
     const fetchData = async () => {
@@ -92,6 +94,30 @@ function Account() {
     fetchData();
   }, [navigate]);
 
+  useEffect(() => {
+  const fetchCustomImages = async () => {
+    const token = localStorage.getItem("auth_token");
+    if (!token) return;
+    try {
+      const res = await fetch('http://localhost:4000/api/custom-design-orders/my-designs', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await res.json();
+      if (res.ok && data.designs) {
+        // Create a map of designName -> canvasImage
+        const imageMap = {};
+        data.designs.forEach(d => {
+          imageMap[d.designName] = d.canvasImage;
+        });
+        setCustomDesignImages(imageMap);
+      }
+    } catch (err) {
+      console.error('Error fetching custom images:', err);
+    }
+  };
+  fetchCustomImages();
+}, []);
+ 
   const handleLogout = () => {
     localStorage.clear();
     navigate("/authcard");
@@ -314,6 +340,16 @@ function Account() {
     }
   };
 
+   const getItemImage = (item) => {
+    if (item.productid >= 9000000) {
+      const canvasImage = customDesignImages[item.productName];
+      if (canvasImage) return canvasImage;
+      return "https://placehold.co/80x80?text=🎨";
+    }
+    const img = Array.isArray(item.images) ? item.images[0] : item.images;
+    return img || "/placeholder-product.jpg";
+  };
+
   if (error) return <div className="error-message">{error}</div>;
   if (!userData) return <div className="loading-spinner"></div>;
 
@@ -355,10 +391,14 @@ function Account() {
           <li className={activeTab === "returns" ? "active" : ""} onClick={() => setActiveTab("returns")}>
             <i className="fas fa-undo"></i> Returns
           </li>
+          <li className={activeTab === "customdesigns" ? "active" : ""} onClick={() => setActiveTab("customdesigns")}>
+           <i className="fas fa-paint-brush"></i> My Designs
+          </li>
         </ul>
       </nav>
 
       <div className="dashboard-content">
+        {activeTab === "customdesigns" && <MyCustomDesigns />}
         {activeTab === "orders" && (
           <div className="orders-section">
             <h2><i className="fas fa-shopping-bag"></i> My Orders</h2>
@@ -384,7 +424,8 @@ function Account() {
                       {order.items.slice(0, 3).map((item, idx) => (
                         <div key={idx} className="order-item-preview">
                           <img 
-                            src={item.images[0] || "/placeholder-product.jpg"} 
+                          src={getItemImage(item)}
+onError={(e) => { e.target.onerror = null; e.target.src = "https://placehold.co/80x80?text=🎨"; }}
                             alt={item.productName} 
                             className="product-thumbnail"
                           />
@@ -414,6 +455,21 @@ function Account() {
                         </button>
                       </div>
                     </div>
+
+                    <div className="order-delivery-estimate">
+  {order.orderStatus === 'Processing' && (
+    <span className="delivery-estimate-tag">🚚 Est. delivery: 7–10 business days</span>
+  )}
+  {order.orderStatus === 'Shipped' && (
+    <span className="delivery-estimate-tag">🚚 Est. delivery: 2–3 business days</span>
+  )}
+  {order.orderStatus === 'Pending' && (
+    <span className="delivery-estimate-tag">⏳ Being processed</span>
+  )}
+  {order.orderStatus === 'Delivered' && (
+    <span className="delivery-estimate-tag delivered">✅ Delivered</span>
+  )}
+</div>
 
                     {order.orderStatus === "Delivered" && (
                       <div className="post-delivery-actions">
@@ -592,7 +648,8 @@ function Account() {
                   >
                     <div className="account-wishlist-image">
                       <img 
-                        src={item.images?.[0] || "/placeholder-product.jpg"} 
+src={getItemImage(item)}
+onError={(e) => { e.target.onerror = null; e.target.src = "https://placehold.co/80x80?text=🎨"; }}
                         alt={item.productName || "Product"} 
                       />
                       <div className="account-wishlist-overlay">
@@ -744,7 +801,8 @@ function Account() {
                     <div key={idx} className="order-item-detail">
                       <div className="item-image">
                         <img 
-                          src={item.images[0] || "/placeholder-product.jpg"} 
+src={getItemImage(item)}
+onError={(e) => { e.target.onerror = null; e.target.src = "https://placehold.co/80x80?text=🎨"; }}
                           alt={item.productName} 
                         />
                       </div>

@@ -7,15 +7,19 @@ import './Bracelets.css';
 import Breadcrumb from '../Components/Breadcrumb/Breadcrumb';
 import BraceletBanner from '../Components/BraceletBanner/BraceletBanner';
 import Footer from '../Components/Footer/Footer';
+import Filter from "../Components/Filter/Filter";
 
 const Bracelets = () => {
   const { wishlist, addToWishlist, removeFromWishlist } = useContext(WishlistContext);
-  const { addToCart } = useContext(CartContext);
+  const { cart , addToCart } = useContext(CartContext);
   const navigate = useNavigate();
 
   const [bracelets, setBracelets] = useState([]);
   const [error, setError] = useState("");  
   const [loading, setLoading] = useState(true);  
+  const [displayedProducts, setDisplayedProducts] = useState([]);
+  const [isFiltered, setIsFiltered] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(8);
 
   useEffect(() => {
     fetch("http://localhost:4000/bracelets")
@@ -30,6 +34,7 @@ const Bracelets = () => {
         if (data.success) {
           console.log("Bracelets data:", data.data);  
           setBracelets(data.data);  
+          setDisplayedProducts(data.data);
         } else {
           setError("No bracelets found.");
         }
@@ -54,19 +59,44 @@ const Bracelets = () => {
     navigate("/cart");
   };
 
+  const isInCart = (product) =>
+  cart.some((item) => item.productid === product.productid);
+
+const handleFilterApply = (filteredResults) => {
+  setDisplayedProducts(filteredResults);
+  setVisibleCount(8);
+  setIsFiltered(true);
+};
+
+const handleFilterReset = () => {
+  setDisplayedProducts(bracelets);
+  setVisibleCount(8);
+  setIsFiltered(false);
+};
+
   return (
     <div className="bracelets-container">
       <Breadcrumb/>
       <BraceletBanner/>
       <h1>Add a Sparkle to Your Wrist!</h1>
 
+      <Filter
+  category="bracelets"
+  onFilterApply={handleFilterApply}
+  onFilterReset={handleFilterReset}
+/>
+{isFiltered && displayedProducts.length === 0 && (
+  <p className="no-results">No products match your filters.</p>
+)}
+
       {loading ? (
         <p>Loading...</p>  
       ) : error ? (
         <p className="error-message">{error}</p>  
       ) : (
+        
         <div className="product-grid">
-          {bracelets.map((product) => (
+          {displayedProducts.slice(0, visibleCount).map((product) => (
             <div className="product-card" key={product.productid}>
               <div
                 className={`wishlist-icon ${isInWishlist(product) ? "active" : ""}`}

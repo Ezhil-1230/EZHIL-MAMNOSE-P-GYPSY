@@ -7,16 +7,19 @@ import Header from "../Components/Header/Header";
 import Footer from "../Components/Footer/Footer";
 import NeckPieceBanner from "../Components/NeckPieceBanner/NeckPieceBanner";
 import Breadcrumb from "../Components/Breadcrumb/Breadcrumb";
+import Filter from "../Components/Filter/Filter";
 
 const Neckpieces = () => {
   const { wishlist, addToWishlist, removeFromWishlist } = useContext(WishlistContext);
-  const { addToCart } = useContext(CartContext);
+  const { cart, addToCart } = useContext(CartContext);
   const navigate = useNavigate();
 
   const [neckpieces, setNeckpieces] = useState([]);
   const [error, setError] = useState("");
   const [visibleCount, setVisibleCount] = useState(8);
   const [showAll, setShowAll] = useState(false);
+  const [displayedProducts, setDisplayedProducts] = useState([]);
+  const [isFiltered, setIsFiltered] = useState(false);
 
   useEffect(() => {
     fetch("http://localhost:4000/neckpieces") // Replace with actual API endpoint
@@ -29,6 +32,7 @@ const Neckpieces = () => {
       .then((data) => {
         if (data.success) {
           setNeckpieces(data.data);
+          setDisplayedProducts(data.data);
         } else {
           setError("No neckpieces found.");
         }
@@ -48,6 +52,18 @@ const Neckpieces = () => {
     }
   };
 
+  const handleFilterApply = (filteredResults) => {
+  setDisplayedProducts(filteredResults);
+  setVisibleCount(8);
+  setIsFiltered(true);
+};
+
+const handleFilterReset = () => {
+  setDisplayedProducts(neckpieces);
+  setVisibleCount(8);
+  setIsFiltered(false);
+};
+
   const toggleView = () => {
     if (showAll) {
       setVisibleCount(8); // Collapse to initial view
@@ -62,11 +78,21 @@ const Neckpieces = () => {
       <Breadcrumb />
       <NeckPieceBanner />
       <h1>Discover the art of refined beauty with our stunning neckpieces!</h1>
-      {error && <p className="error-message">{error}</p>}
+     
+
+      <Filter
+  category="neckpieces"
+  onFilterApply={handleFilterApply}
+  onFilterReset={handleFilterReset}
+/>
+{isFiltered && displayedProducts.length === 0 && (
+  <p className="no-results">No products match your filters.</p>
+)}
+ {error && <p className="error-message">{error}</p>}
 
       {/* Product Grid */}
       <div className="product-grid">
-        {neckpieces.slice(0, visibleCount).map((product) => (
+        {displayedProducts.slice(0, visibleCount).map((product) => (
           <div className="product-card" key={product.productid}>
             {/* Wishlist Icon */}
             <div

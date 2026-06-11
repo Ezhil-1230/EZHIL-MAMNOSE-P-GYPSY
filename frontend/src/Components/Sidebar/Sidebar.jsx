@@ -21,10 +21,19 @@ const Sidebar = () => {
   const location = useLocation();
 
   // ✅ Logout Function
+  // const handleLogout = () => {
+  //   if (window.confirm("Are you sure you want to log out?")) {
+  //     sessionStorage.removeItem("token");
+  //     navigate("/login");
+  //   }
+  // };
   const handleLogout = () => {
     if (window.confirm("Are you sure you want to log out?")) {
       sessionStorage.removeItem("token");
-      navigate("/login");
+      localStorage.removeItem("auth_token");
+      localStorage.removeItem("user_name");
+      localStorage.removeItem("user_email");
+      navigate("/");  // redirect to user panel home, not logged in
     }
   };
 
@@ -40,7 +49,9 @@ const Sidebar = () => {
     {path:"/adminoutofstock",icon:stock,label: "Out Of Stock"},
     {path:"/adminpayment",icon:payment,label: "Admin Payment"},
     {path:"/adminreturns",icon:returnicon,label: "Admin Return"},
-    {path:"/addcustomdesign",icon:design,label: "Add Custom Design"}
+    {path:"/addcustomdesign",icon:design,label: "Add Custom Design"},
+    { path: "/listcustomdesign", icon: list, label: "Custom Design List" }, 
+    { path: "/admincustomdesigns", icon: design, label: "Custom Orders" },
   ];
 
   return (

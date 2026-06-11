@@ -595,8 +595,8 @@ body {
 }
 
 /* Wishlist Section */
-.account-wishlist-section {
-}
+/* .account-wishlist-section {
+} */
 
 .account-wishlist-grid {
   display: grid;
@@ -1079,4 +1079,23 @@ textarea:focus {
   .modal-container {
     max-height: 80vh;
   }
+}
+.order-delivery-estimate {
+  padding: 8px 16px 12px;
+}
+
+.delivery-estimate-tag {
+  font-size: 0.75rem;
+  color: #0f6e56;
+  background: #e1f5ee;
+  padding: 4px 12px;
+  border-radius: 12px;
+  border: 1px solid #9fe1cb;
+  display: inline-block;
+}
+
+.delivery-estimate-tag.delivered {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border-color: #a5d6a7;
 }

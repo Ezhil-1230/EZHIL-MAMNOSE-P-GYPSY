@@ -7,27 +7,29 @@ const authenticateToken = require('../middleware/authenticateToken');
 // Add product to cart
 router.post('/add', authenticateToken, async (req, res) => {
   try {
-    const { productid, productName, images, new_price } = req.body;
+    const { productid, productName, images, new_price, custom, quantity } = req.body;
     const userid = req.user.id;
 
-    const product = await Product.findOne({ productid });
-    if (!product) {
-      return res.status(404).json({ success: false, message: 'Product not found' });
+    // Skip product check for custom designs
+    if (!custom) {
+      const product = await Product.findOne({ productid });
+      if (!product) {
+        return res.status(404).json({ success: false, message: 'Product not found' });
+      }
     }
+
+    // ✅ Store image correctly
+    const imageToStore = Array.isArray(images) ? images : [images];
+
+    // ✅ Use $push instead of $addToSet for custom items
+    // $addToSet won't work with large base64 strings
+    const updateOp = custom
+      ? { $push: { items: { productid, productName, new_price, images: imageToStore, isInCart: true, quantity: quantity || 1 } } }
+      : { $addToSet: { items: { productid, productName, new_price, images: imageToStore, isInCart: true } } };
 
     const result = await UserCartWishlist.updateOne(
       { userid },
-      {
-        $addToSet: {
-          items: {
-            productid,
-            productName,
-            new_price,
-            images,
-            isInCart: true,
-          },
-        },
-      },
+      updateOp,
       { upsert: true }
     );
 

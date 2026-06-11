@@ -1,0 +1,483 @@
+/* ===== Layout ===== */
+.lcd-main-container {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(to bottom, #f0f4ff, #ffffff);
+  color: #333;
+}
+
+.lcd-content {
+  flex: 1;
+  margin: 20px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== Header ===== */
+.lcd-heading-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.lcd-heading-box {
+  background: linear-gradient(135deg, #007bff, #0046b3);
+  color: white;
+  padding: 15px 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  font-size: 24px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  transition: transform 0.3s ease;
+}
+
+.lcd-heading-box:hover {
+  transform: scale(1.05);
+}
+
+.lcd-add-button {
+  padding: 12px 20px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.lcd-add-button:hover {
+  background-color: #45a049;
+  transform: translateY(-2px);
+}
+
+/* ===== Filter ===== */
+.lcd-filter {
+  text-align: center;
+  margin-bottom: 25px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 10px;
+}
+
+.lcd-filter label {
+  font-weight: 600;
+  margin-right: 10px;
+  color: #495057;
+}
+
+.lcd-filter select {
+  padding: 10px 15px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  background-color: white;
+  min-width: 200px;
+  transition: all 0.3s;
+}
+
+.lcd-filter select:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+/* ===== Table ===== */
+.lcd-table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.lcd-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.lcd-table th {
+  background-color: #007bff;
+  color: white;
+  padding: 16px;
+  text-align: center;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+.lcd-table td {
+  padding: 14px;
+  text-align: center;
+  border-bottom: 1px solid #e9ecef;
+  vertical-align: middle;
+  font-size: 14px;
+}
+
+.lcd-table tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+.lcd-table tr:hover {
+  background-color: #e9f5ff;
+}
+
+/* ===== Design Image ===== */
+.lcd-design-img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.lcd-design-img:hover {
+  transform: scale(1.15);
+}
+
+/* ===== Category Tags ===== */
+.lcd-category-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+}
+
+.lcd-category-tag {
+  background-color: #e3f0ff;
+  color: #0046b3;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ===== Actions ===== */
+.lcd-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.lcd-edit-btn,
+.lcd-remove-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.lcd-edit-btn {
+  background-color: #ffc107;
+  color: #212529;
+}
+
+.lcd-edit-btn:hover {
+  background-color: #e0a800;
+  transform: translateY(-2px);
+}
+
+.lcd-remove-btn {
+  background-color: #dc3545;
+  color: white;
+}
+
+.lcd-remove-btn:hover {
+  background-color: #c82333;
+  transform: translateY(-2px);
+}
+
+.lcd-edit-btn img,
+.lcd-remove-btn img {
+  width: 14px;
+  height: 14px;
+}
+
+/* ===== Empty / Loading / Error ===== */
+.lcd-loading,
+.lcd-error,
+.lcd-empty {
+  text-align: center;
+  padding: 40px;
+  color: #6c757d;
+  font-size: 16px;
+}
+
+.lcd-error {
+  color: #dc3545;
+}
+
+/* ===== Modal ===== */
+.lcd-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: lcdFadeIn 0.3s ease forwards;
+}
+
+.lcd-modal {
+  background: white;
+  border-radius: 12px;
+  width: 700px;
+  max-width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  animation: lcdSlideIn 0.3s ease forwards;
+  display: flex;
+  flex-direction: column;
+}
+
+.lcd-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #e9ecef;
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 10;
+}
+
+.lcd-modal-header h3 {
+  margin: 0;
+  font-size: 20px;
+  color: #343a40;
+}
+
+.lcd-close-btn {
+  background: none;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+  color: #6c757d;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.lcd-close-btn:hover {
+  color: #343a40;
+}
+
+.lcd-modal-body {
+  padding: 20px;
+}
+
+/* Image section in modal */
+.lcd-modal-image-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 10px;
+}
+
+.lcd-modal-preview-img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid #dee2e6;
+}
+
+.lcd-change-image-btn {
+  padding: 8px 16px;
+  background: #007bff;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.lcd-change-image-btn:hover {
+  background: #0056b3;
+}
+
+.lcd-new-image-label {
+  color: #28a745;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ===== Form ===== */
+.lcd-form-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.lcd-form-group {
+  flex: 1;
+  margin-bottom: 16px;
+}
+
+.lcd-form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #495057;
+  margin-bottom: 6px;
+}
+
+.lcd-hint {
+  font-size: 11px;
+  color: #6c757d;
+  font-weight: normal;
+}
+
+.lcd-form-group input,
+.lcd-form-group textarea,
+.lcd-form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  box-sizing: border-box;
+  transition: all 0.3s;
+}
+
+.lcd-form-group input:focus,
+.lcd-form-group textarea:focus,
+.lcd-form-group select:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+}
+
+.lcd-form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.lcd-multi-select {
+  height: 110px;
+}
+
+/* ===== Modal Footer ===== */
+.lcd-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 1px solid #e9ecef;
+}
+
+.lcd-cancel-btn,
+.lcd-update-btn {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.lcd-cancel-btn {
+  background-color: #6c757d;
+  color: white;
+}
+
+.lcd-cancel-btn:hover {
+  background-color: #5a6268;
+}
+
+.lcd-update-btn {
+  background-color: #28a745;
+  color: white;
+}
+
+.lcd-update-btn:hover:not(:disabled) {
+  background-color: #218838;
+  transform: translateY(-1px);
+}
+
+.lcd-update-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== Animations ===== */
+@keyframes lcdFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lcdSlideIn {
+  from { transform: translateY(-30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .lcd-main-container {
+    flex-direction: column;
+  }
+
+  .lcd-form-row {
+    flex-direction: column;
+  }
+
+  .lcd-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .lcd-edit-btn,
+  .lcd-remove-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .lcd-heading-container {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .lcd-heading-box {
+    width: 100%;
+    text-align: center;
+    font-size: 18px;
+  }
+
+  .lcd-modal-footer {
+    flex-direction: column;
+  }
+
+  .lcd-cancel-btn,
+  .lcd-update-btn {
+    width: 100%;
+  }
+}

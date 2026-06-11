@@ -88,10 +88,10 @@ const Earrings = () => {
      {/* <EarringsBanner />  Use an appropriate banner for earrings */}
 
       <h1>Find Your Perfect Pair of Earrings!</h1>
-      {error && <p className="error-message">{error}</p>}
+      
 
       <Filter />
-
+      {error && <p className="error-message">{error}</p>}
       <div className="product-grid">
         {earrings.slice(0, visibleCount).map(renderEarringCard)}
       </div>

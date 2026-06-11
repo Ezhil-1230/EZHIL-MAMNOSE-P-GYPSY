@@ -59,7 +59,8 @@ const PaymentDetails = () => {
         throw new Error('Failed to fetch payment details');
       }
       const paymentDetails = await response.json();
-      setViewPayment(paymentDetails);
+      console.log('API RESPONSE:', JSON.stringify(paymentDetails, null, 2));
+      setViewPayment(paymentDetails.payment);
     } catch (err) {
       setErrorMessage('Error fetching payment details: ' + err.message);
     }
@@ -167,30 +168,37 @@ const PaymentDetails = () => {
               </div>
               <div className="modal-body">
                 <p><strong>Payment ID:</strong> {viewPayment._id}</p>
-                <p><strong>Order ID:</strong> {viewPayment.razorpay_order_id}</p>
+                {/* <p><strong>Order ID:</strong> {viewPayment.razorpay_order_id}</p> */}
+                <p><strong>Order ID:</strong> {viewPayment.orderId?._id}</p> 
                 <p><strong>Status:</strong> {viewPayment.paymentStatus}</p>
-                <p><strong>Amount:</strong> ₹{viewPayment.paymentAmount}</p>
+                {/* <p><strong>Amount:</strong> ₹{viewPayment.paymentAmount}</p> */}
+                <p><strong>Amount:</strong> ₹{viewPayment.amount}</p>
                 <p><strong>Method:</strong> {viewPayment.paymentMethod}</p>
-                <p><strong>Date:</strong> {new Date(viewPayment.paymentDate).toLocaleString()}</p>
+                {/* <p><strong>Date:</strong> {new Date(viewPayment.paymentDate).toLocaleString()}</p> */}
+                <p><strong>Date:</strong> {viewPayment.paymentDate ? new Date(viewPayment.paymentDate).toLocaleString() : 'N/A'}</p> 
                 
                 <h3>User Details:</h3>
-                <p><strong>Name:</strong> {viewPayment.user?.name}</p>
-                <p><strong>Email:</strong> {viewPayment.user?.email}</p>
+                 <p><strong>Name:</strong> {viewPayment.billingAddress?.name || 'N/A'}</p>   
+                 <p><strong>Email:</strong> {viewPayment.userId?.email || 'N/A'}</p>                 
 
-                {viewPayment.order && (
+                {viewPayment.orderId && (
                   <>
                     <h3>Order Details:</h3>
-                    <p><strong>Order Number:</strong> {viewPayment.order?.orderNumber}</p>
-                    <p><strong>Total Amount:</strong> ₹{viewPayment.order?.totalAmount}</p>
+                    {/* <p><strong>Order Number:</strong> {viewPayment.orderId?.orderNumber}</p>
+                    <p><strong>Total Amount:</strong> ₹{viewPayment.orderId?.totalAmount}</p> */}
+                    <p><strong>Order Status:</strong> {viewPayment.orderId?.orderStatus}</p>
+                    <p><strong>Razorpay Order ID:</strong> {viewPayment.orderId?.razorpay_order_id}</p>  
+                    <p><strong>Total Price:</strong> ₹{viewPayment.orderId?.totalPrice}</p> 
                     <ul>
                       <strong>Items:</strong>
-                      {viewPayment.order?.items?.map((item, index) => (
-                        <li key={index}>{item.productName} - ₹{item.price}</li>
+                      {viewPayment.orderId?.items?.map((item, index) => (
+                      <li key={index}>{item.productName} x{item.quantity} - ₹{item.price}</li>
                       ))}
                     </ul>
                   </>
                 )}
               </div>
+              
               <div className="modal-footer">
                 <button className="close-btn" onClick={() => setViewPayment(null)}>Close</button>
               </div>

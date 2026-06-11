@@ -1,0 +1,104 @@
+.acd-layout { display: flex; min-height: 100vh; font-family: 'Poppins', sans-serif; background: #f0f2f5; }
+
+.acd-content { flex: 1; padding: 24px; overflow-y: auto; }
+
+.acd-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+
+.acd-heading { background: linear-gradient(135deg, #4361ee, #3a56d4); color: white; padding: 14px 28px; border-radius: 12px; font-size: 1.2rem; font-weight: 700; letter-spacing: 0.5px; box-shadow: 0 4px 12px rgba(67,97,238,0.25); }
+
+.acd-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.acd-filter-btn { padding: 7px 16px; border-radius: 20px; border: 1.5px solid #e9ecef; background: white; font-size: 0.8rem; font-weight: 600; cursor: pointer; font-family: 'Poppins', sans-serif; color: #495057; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
+.acd-filter-btn:hover { border-color: #4361ee; color: #4361ee; }
+.acd-filter-btn.active { background: #4361ee; color: white; border-color: #4361ee; }
+.acd-filter-count { background: rgba(255,255,255,0.25); padding: 1px 6px; border-radius: 10px; font-size: 0.7rem; }
+.acd-filter-btn:not(.active) .acd-filter-count { background: #f0f2f5; color: #6c757d; }
+
+.acd-loading { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 4rem; color: #6c757d; }
+.acd-spinner { width: 36px; height: 36px; border: 3px solid #e9ecef; border-top-color: #4361ee; border-radius: 50%; animation: acdSpin 0.8s linear infinite; }
+@keyframes acdSpin { to { transform: rotate(360deg); } }
+.acd-error { padding: 2rem; text-align: center; color: #dc3545; background: #fde8ea; border-radius: 12px; }
+.acd-empty { padding: 3rem; text-align: center; color: #6c757d; background: white; border-radius: 12px; }
+
+/* Grid */
+.acd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+
+.acd-card { background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.07); transition: transform 0.2s, box-shadow 0.2s; }
+.acd-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+
+.acd-card-image { position: relative; height: 180px; background: #f8f9fa; overflow: hidden; }
+.acd-card-image img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+.acd-status-badge { position: absolute; top: 10px; right: 10px; padding: 3px 10px; border-radius: 12px; font-size: 0.7rem; font-weight: 700; text-transform: capitalize; }
+
+.acd-card-body { padding: 14px; }
+.acd-design-name { font-size: 0.9rem; font-weight: 700; color: #212529; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.acd-jewelry-type { font-size: 0.78rem; color: #4361ee; font-weight: 600; margin-bottom: 4px; }
+.acd-user { font-size: 0.72rem; color: #6c757d; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.acd-date { font-size: 0.7rem; color: #adb5bd; margin-bottom: 8px; }
+.acd-price-row { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+.acd-original { font-size: 0.78rem; color: #6c757d; }
+.acd-final { font-size: 0.82rem; font-weight: 700; color: #4361ee; background: #eef0fd; padding: 2px 8px; border-radius: 8px; }
+
+.acd-review-btn { width: 100%; padding: 8px; background: linear-gradient(135deg, #4361ee, #3a56d4); color: white; border: none; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; font-family: 'Poppins', sans-serif; transition: opacity 0.2s; }
+.acd-review-btn:hover { opacity: 0.88; }
+.acd-view-btn { width: 100%; padding: 8px; background: #f8f9fa; color: #495057; border: 1.5px solid #e9ecef; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; font-family: 'Poppins', sans-serif; transition: all 0.2s; }
+.acd-view-btn:hover { border-color: #4361ee; color: #4361ee; }
+
+/* Modal */
+.acd-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 1rem; }
+
+.acd-modal { background: white; border-radius: 16px; width: 860px; max-width: 95%; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.25); display: flex; flex-direction: column; }
+
+.acd-modal-header { display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; border-bottom: 1px solid #e9ecef; position: sticky; top: 0; background: white; z-index: 10; }
+.acd-modal-header h3 { font-size: 1.1rem; font-weight: 700; color: #212529; }
+.acd-modal-close { background: none; border: none; font-size: 1.6rem; cursor: pointer; color: #6c757d; line-height: 1; padding: 0 4px; }
+.acd-modal-close:hover { color: #212529; }
+
+.acd-modal-body { display: flex; gap: 24px; padding: 24px; }
+
+.acd-modal-image { flex: 0 0 320px; }
+.acd-modal-image img { width: 100%; border-radius: 12px; border: 2px solid #e9ecef; object-fit: contain; background: #f8f9fa; max-height: 400px; }
+
+.acd-modal-info { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+
+.acd-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.acd-info-item { display: flex; flex-direction: column; gap: 3px; }
+.acd-info-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #adb5bd; }
+.acd-info-item span:last-child { font-size: 0.82rem; font-weight: 600; color: #212529; }
+.acd-status-text { text-transform: capitalize; font-weight: 700 !important; }
+.acd-status-text.pending { color: #f59e0b !important; }
+.acd-status-text.approved { color: #2e7d32 !important; }
+.acd-status-text.rejected { color: #c62828 !important; }
+
+.acd-items-list { background: #f8f9fa; border-radius: 10px; padding: 12px 14px; }
+.acd-items-list h4 { font-size: 0.78rem; font-weight: 700; color: #6c757d; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+.acd-item-row { display: flex; justify-content: space-between; font-size: 0.8rem; color: #212529; padding: 4px 0; border-bottom: 1px solid #e9ecef; }
+.acd-item-row:last-child { border-bottom: none; }
+.acd-item-row span:last-child { font-weight: 700; color: #4361ee; }
+
+.acd-price-edit { display: flex; flex-direction: column; gap: 6px; }
+.acd-price-edit label { font-size: 0.8rem; font-weight: 700; color: #212529; }
+.acd-price-input-row { display: flex; align-items: center; gap: 10px; }
+.acd-price-edit input { padding: 8px 12px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 1rem; font-weight: 700; font-family: 'Poppins', sans-serif; color: #212529; width: 140px; transition: border-color 0.2s; }
+.acd-price-edit input:focus { outline: none; border-color: #4361ee; }
+.acd-price-diff { font-size: 0.82rem; font-weight: 700; padding: 4px 10px; border-radius: 8px; background: #eef0fd; color: #4361ee; }
+.acd-price-hint { font-size: 0.7rem; color: #adb5bd; }
+
+.acd-note-edit { display: flex; flex-direction: column; gap: 6px; }
+.acd-note-edit label { font-size: 0.8rem; font-weight: 700; color: #212529; }
+.acd-note-edit textarea { padding: 8px 12px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 0.82rem; font-family: 'Poppins', sans-serif; color: #212529; resize: vertical; transition: border-color 0.2s; }
+.acd-note-edit textarea:focus { outline: none; border-color: #4361ee; }
+
+.acd-modal-actions { display: flex; gap: 12px; margin-top: 4px; }
+.acd-approve-btn { flex: 1; padding: 10px; background: linear-gradient(135deg, #06d6a0, #058a66); color: white; border: none; border-radius: 8px; font-size: 0.88rem; font-weight: 700; cursor: pointer; font-family: 'Poppins', sans-serif; transition: opacity 0.2s; }
+.acd-approve-btn:hover:not(:disabled) { opacity: 0.88; }
+.acd-reject-btn { flex: 1; padding: 10px; background: linear-gradient(135deg, #ef233c, #c1121f); color: white; border: none; border-radius: 8px; font-size: 0.88rem; font-weight: 700; cursor: pointer; font-family: 'Poppins', sans-serif; transition: opacity 0.2s; }
+.acd-reject-btn:hover:not(:disabled) { opacity: 0.88; }
+.acd-approve-btn:disabled, .acd-reject-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+@media (max-width: 768px) {
+  .acd-modal-body { flex-direction: column; }
+  .acd-modal-image { flex: none; }
+  .acd-info-grid { grid-template-columns: 1fr; }
+  .acd-modal-actions { flex-direction: column; }
+}
